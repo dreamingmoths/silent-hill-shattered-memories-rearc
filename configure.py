@@ -593,7 +593,7 @@ def download_required_tools(version: str):
                 print("EE-GCC 2.95.3 (SN BUILD v1.36) (Game compiler) is already downloaded!")
             
             if not Path("tools/ee-gcc2.95.2-273a").exists():
-                download_call("tools/ee-gcc2.95.3-136", "compilers", "2.0")
+                download_call("tools/ee-gcc2.95.2-273a", "compilers", "2.0")
             else:
                 print("EE-GCC 2.95.2 (SN BUILD v2.73a) (Game assembler) is already downloaded!")
             
@@ -612,7 +612,7 @@ def download_required_tools(version: str):
             return
         case "WU" | "WE" | "WJ":
             if not Path(DTK).exists():
-                download_call("dtk", DTK, "v1.9.1")
+                download_call(DTK, "dtk", "v1.9.1")
             else:
                 print("DTK is already downloaded!")
             
