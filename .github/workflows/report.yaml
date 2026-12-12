@@ -60,5 +60,5 @@ jobs:
       - name: Upload Progress Report
         uses: actions/upload-artifact@v7
         with:
-            name: ${{ matrix.game_id }}_report
+            name: ${{ matrix.version.ID }}_report
             path: ./build/progress.json
