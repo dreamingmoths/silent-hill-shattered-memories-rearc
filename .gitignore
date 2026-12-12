@@ -85,3 +85,4 @@ __pycache__/
 temp/
 *Zone.Identifier
 *.json
+!shsm_*_splits_state.json

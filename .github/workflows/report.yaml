@@ -1,0 +1,64 @@
+name: Determine and Push Progress
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - '**.md'
+      - '**.ksy'
+
+jobs:
+  build:
+    if: github.repository == 'shdecompilations/silent-hill-shattered-memories-rearc'
+
+    container: ghcr.io/shdecompilations/rearc-images-silent-hill-shattered-memories:main
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - {
+              PLAT: "PS2",
+              REG: "NTSC",
+              EXE: "SLUS_206.22",
+              ALIAS: "2U",
+              ID: "SLUS_20622"
+            }
+          - {
+              PLAT: "Wii",
+              REG: "NTSC",
+              EXE: "main.dol",
+              ALIAS: "WU",
+              ID: "R5WEA4"
+            }
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          lfs: true
+
+      - name: "Copy Game Files"
+        run: cp -r /disc/* disc/
+        
+      - name: "Install Main Dependencies"
+        run: apt-get install git ninja-build python3 python3-venv python3-pip
+
+      - name: "Setup Python"
+        run: pip3 install -r requirements.txt --break-system-packages
+
+      - name: "Install Extra Dependencies"
+        run: python3 configure.py -d ${{ matrix.version.ALIAS }}
+
+      - name: Generate Report
+        run: python3 configure.py -r ${{ matrix.version.ALIAS }}
+
+      - name: Upload Progress Report
+        uses: actions/upload-artifact@v7
+        with:
+            name: ${{ matrix.game_id }}_report
+            path: ./build/progress.json

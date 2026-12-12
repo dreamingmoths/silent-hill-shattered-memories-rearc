@@ -1,0 +1,12 @@
+[
+    {
+    "section": "Game",
+    "progress_category": "game",
+    "objects": [
+            {
+                "file": "SH1R/code/game/modules/Objects/Effects/DynamicTrails.cpp",
+                "state": 1
+            }
+        ]
+    }
+]
