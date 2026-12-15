@@ -834,6 +834,11 @@ RandomClose								= 0x00324F70;
 RandomOpen								= 0x00324FD0;
 
 
+RpGeometryGetUserDataArrayCount = 0x003277e0;
+RpGeometryGetUserDataArray      = 0x003277b0;
+RpUserDataArrayGetName          = 0x00327920;
+
+
 // src/RenderWare/rwsdk/plugin/uvanim/rpuvanim.c
 _rwStreamReadSingleUVAnim				= 0x00327D58;
 UVAnimRead								= 0x00327EF8;

@@ -1,4 +1,6 @@
-#if VERSION_PLATFORM_IS(PS2)
+#if VERSION_PLATFORM_IS(WII)
+#include <include/rvl/types.h>
+#elif VERSION_PLATFORM_IS(PS2)
 #include <sce/ee/include/types.h>
 #endif
 
@@ -53,3 +55,19 @@ typedef struct { // 0xc
 	/* 0x4 */ RwReal y;
 	/* 0x8 */ RwReal z;
 } RwV3d;
+
+typedef struct { // 0x8
+	/* 0x0 */ RwUInt8 type;
+	/* 0x1 */ RwUInt8 subType;
+	/* 0x2 */ RwUInt8 flags;
+	/* 0x3 */ RwUInt8 privateFlags;
+	/* 0x4 */ void *parent;
+} RwObject;
+
+typedef struct { // 0x14
+	/* 0x00 */ RwObject object;
+} RwObjectHasFrame;
+
+typedef struct { // 0x70
+	/* 0x00 */ RwObjectHasFrame object;
+} RpAtomic;

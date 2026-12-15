@@ -94,7 +94,7 @@ NINJA_BUILD        = "build.ninja"
 NINJA_MATCH_BUILD  = "matching.ninja"
 NINJA_TARGET_BUILD = "objdiff.ninja"
 
-COMMON_INCLUDES = f"-Iinclude -ISH1R/code/game -ISH1R/game/libs/rwsdk/misc/inc -ISH1R/game/libs/rwsdk/src/plcore -ISH1R/game/libs/rwsdk/src"
+COMMON_INCLUDES = f"-Iinclude -ISH1R/code/game -ISH1R/code/game/libs/rwsdk/plugins -ISH1R/code/game/libs/rwsdk/misc/inc -ISH1R/code/game/libs/rwsdk/src/plcore -ISH1R/code/game/libs/rwsdk/src"
 
 MW_WII_PATH = f"{TOOLS_DIR}/wii_compiler/Wii/1.0"
 MW_WII_LD = f"{MW_WII_PATH}/mwldeppc.exe"
@@ -107,7 +107,7 @@ PS2_CC = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin/ee-gcc2953.exe"
 SNAS = f"{TOOLS_DIR}/ee-gcc2.95.2-273a/ee/bin/ps2eeas.exe"
 
 PS2_COMPILER_OPT = "-O2"
-PS2_COMPILER_FLAGS_CPP = "-x c++ -fno-exceptions -G0 -DPLAT_PS2"
+PS2_COMPILER_FLAGS_CPP = "-x c++ -fno-exceptions -G0 -DPLAT_PS2 -DPLAT_BUGS"
 
 if sys.platform == "linux" or sys.platform == "linux2":
     PS2_CC = f"tools/wibo {PS2_CC}"
@@ -296,6 +296,8 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
             continue
         
         src_path = str(entry.src_paths[0])
+        
+        
         obj_path = str(entry.object_path)
         
         # Matching file
@@ -305,7 +307,10 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
         
         if objdiff_mode and not obj_path in ["vutext", "vudata"] and not seg.type == "bin":
             
-            name = entry.src_paths[0]
+            if seg.type == "asmtu":
+                src_path = str(SRC_PATH / entry.src_paths[0].relative_to(ASSEMBLY_PATH, walk_up=True).with_suffix(".cpp"))
+            
+            name = Path(src_path)
             
             if name.is_relative_to(Path(ASSEMBLY_PATH, "data", "Sony")) or name.is_relative_to(Path(ASSEMBLY_PATH, "Sony")):
                 continue
@@ -346,7 +351,7 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
             build_objdiff_objects.append(unit)
             
             # Objdiff working file
-            ps2_build_ninja_entry_add(ninja_nonmatching_file, f"{PS2_COMPILER_OPT} -DSKIP_ASM -DNON_MATCHING", PS2_COMPILER_OPT, src_path, obj_path, seg.type)
+            ps2_build_ninja_entry_add(ninja_nonmatching_file, f"{PS2_COMPILER_OPT} -DSKIP_ASM -DNON_MATCHING", PS2_COMPILER_OPT, src_path, obj_path, "cpp" if seg.type == "asmtu" else seg.type)
             
             # Objdiff target file
             ninja_diff_file.build(outputs=target_path, rule="as", inputs=working_path)
@@ -625,7 +630,6 @@ def download_required_tools(version: str):
                 download_call("tools/binutils/ppc", "ppc_binutils", "2.42-2")
             else:
                 print("Binutils (PPC) is already downloaded!")
-            print("Wii is not supported at the moment!")
             return
 
 def main():
@@ -694,7 +698,7 @@ def main():
             print(f"{CONFIG[version]["VER"]} | Selected")
             subprocess.call([DTK, "dol", "split", f"{CONFIG[version]["CONFIG_PATH"]}/{CONFIG[version]["CONFIG_YAML"]}", OUTDIR])
             wii_build(f"{OUTDIR}/config.json",  f"{CONFIG[version]["CONFIG_PATH"]}/{CONFIG[version]["CONFIG_SPLITS_STATE"]}", do_objects, do_skip_checksum, version)
-            print("NOT WORKING (WIP)!")
+            print("Not fully supported! (WIP)")
             
         case "2U" | "2E" | "2J":
             

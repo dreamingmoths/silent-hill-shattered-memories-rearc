@@ -1,6 +1,9 @@
 #include "common.h"
 #include "types.h"
 
+#include "bavector.h"
+#include "hanim/hanimopt.h"
+
 #include "modules/Objects/Effects/Effects.h"
 
 /** DATA NOT ATTACHED TO SPLIT! **/
@@ -13,11 +16,76 @@ INCLUDE_ASM("asm/nonmatchings/code/game/modules/Objects/Effects/DynamicTrails", 
 
 INCLUDE_ASM("asm/nonmatchings/code/game/modules/Objects/Effects/DynamicTrails", RenderUpdate__Q27Effects5Trail);
 
-INCLUDE_ASM("asm/nonmatchings/code/game/modules/Objects/Effects/DynamicTrails", func_0017BBC8);
+#if VERSION_PLATFORM_IS(PS2)
 
-INCLUDE_ASM("asm/nonmatchings/code/game/modules/Objects/Effects/DynamicTrails", UpdateData__Q27Effects21TrailAnimInterpolator);
+#ifdef PLAT_BUGS
+__asm__( \
+    ".section .text\n" \
+    ".align 3\n" \
+    ".global func_0017BBC8\n" \
+    ".type func_0017BBC8, @function\n" \
+    "func_0017BBC8:\n" \
+    "    addiu      $sp, $sp, 0x20\n" \
+    "    nop\n" \
+    "    addiu      $sp, $sp, 0x30\n" \
+);
+#endif
 
-INCLUDE_ASM("asm/nonmatchings/code/game/modules/Objects/Effects/DynamicTrails", FindFirstAtomic__7EffectsP8RpAtomicPv);
+
+// This function is present in Ghost Rider and even Gormiti, but seems like the Wii version miss this function.
+// The debug build of Gormiti reveals this is a function wrapped inside an inline function call `RtAnimKeyFrameApply`
+void Effects::TrailAnimInterpolator::UpdateData()
+{
+    do {} while (0); // @hack
+    RtAnimKeyFrameApply(this->m_Interpolator, this->m_Data, &this->m_Interpolator->numNodes + 8);
+}
+
+#endif
+
+RpAtomic* Effects::FindFirstAtomic(RpAtomic *atomic, void *data)
+{
+    if (*(RpAtomic**)data != NULL)
+    {
+        return atomic;
+    }
+    else
+    {
+        return *(RpAtomic**)data = atomic;
+    }
+}
+
+inline Effects::TrailKey* Effects::TrailStack::Add(RwV3d* span, float time, float intensity)
+{
+    TrailKey *NewKey = &this->m_Keys[this->m_head];
+    for(RwInt32 i = 0; i < this->m_num_locators; i++)
+    {
+        RwV3dAssign(&NewKey->span[i], &span[i]);
+    }
+    
+    if (intensity < 0.0f)
+    {
+        intensity = 0.0f;
+    }
+    else if (intensity > 1.0f)
+    {
+        intensity = 1.0f;
+    }
+
+    NewKey->intensity = intensity;
+    NewKey->time = time;
+    
+    this->m_head++;
+    if (this->m_size < this->STACK_SIZE)
+    {
+        this->m_size++;
+    }
+    if (this->m_head == this->STACK_SIZE)
+    {
+        this->m_head = 0;
+    }
+    
+    return NewKey;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code/game/modules/Objects/Effects/DynamicTrails", _$_Q27Effects5Trail);
 
@@ -54,7 +122,8 @@ inline Effects::TrailKey & Effects::TrailStack::GetKey(RwInt32 index)
 
 }
 
-void Effects::Trail::Fade() {
+void Effects::Trail::Fade()
+{
     RwBool visible;
     TrailKey* key;
     
@@ -84,9 +153,13 @@ void Effects::Trail::Fade() {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code/game/modules/Objects/Effects/DynamicTrails", AddSpan__Q27Effects5TrailRQ27Effects8TrailKey);
+Effects::TrailKey* Effects::Trail::AddSpan(TrailKey & key)
+{
+    return this->m_RenderStack->Add(key.span, key.time, key.intensity);
+}
 
-void Effects::Trail::FadeToKill() {
+void Effects::Trail::FadeToKill()
+{
     this->m_Dying = true;
 }
 

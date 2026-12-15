@@ -51,3 +51,6 @@ Sadly symbols are limited to mostly engine related elements as fortunately thank
 
 ### Build guide
 See our [build guide to setup and build the repository.](docs/build.md)
+
+### Getting in touch
+You can also reach out to us by opening an issue or joining the `#silent-hill-shattered-memories` channel on the [PS1/PS2 Re-Arc (Reverse Engineering, Archaeology, and Reconstruction of Code)](https://discord.gg/u4QrPCcU6Y) Discord server.

@@ -100,23 +100,30 @@ segments:
       - [0x77500,  asm, text_77500] # - Car sequence related (Michelle or Dahlia)
       - [0x78470,  asm, text_78470]
       - [0x7A5A8,  asm, text_7A5A8]
-      - [0x7A990,  cpp, code/game/modules/Objects/Effects/DynamicTrails]
-      - [0x7D060,  asm, code/game/modules/Objects/Effects/text_7D060] # Water related
-      - [0x80070,  asm, code/game/modules/Objects/Effects/text_80070] # Graphic related
-      - [0x80E90,  asm, code/game/modules/Objects/Effects/text_80E90] # Fog effect related
-      - [0x81920,  cpp, code/game/modules/Objects/Effects/FullScreenEffectCfg]
-      - [0x82A88,  asm, code/game/modules/Objects/Effects/text_82A88] # Ice graphics related
-      - [0x82DF8,  asm, code/game/modules/Objects/Effects/text_82DF8] # Ice transition graphics related
-      - [0x83A08,  asm, code/game/modules/Objects/Effects/text_83A08] # Graphic related
+      - [0x7A990,  asmtu, code/game/modules/Objects/Effects/DynamicTrails] # cpp
+      - [0x7D060,  cpp, code/game/modules/Objects/Effects/DynamicWater] # cpp
+      - [0x80070,  cpp, code/game/modules/Objects/Effects/FlexFilter] # cpp
+      - [0x80E90,  cpp, code/game/modules/Objects/Effects/FogOveride] # cpp - Guessed name.
+      - [0x81920,  cpp, code/game/modules/Objects/Effects/FullScreenEffectCfg] # cpp
+      - [0x82A88,  cpp, code/game/modules/Objects/Effects/HitEffectManager] # cpp
+      - [0x82DF8,  cpp, code/game/modules/Objects/Effects/Ice] # cpp - Guessed name.
+      - [0x83A08,  cpp, code/game/modules/Objects/Effects/IceTransition] # cpp - Guessed name.
       - [0x84E98,  cpp, code/game/modules/Objects/Effects/SFXManager]
-      - [0x87B80,  asm, code/game/modules/Objects/Effects/text_87B80] # Snow effect related
-      - [0x89B38,  asm, code/game/modules/Objects/Effects/text_89B38] # Texture transition graphics related
-      - [0x8A5C8,  asm, code/game/modules/Objects/Effects/text_8A5C8] # Texture swap related
-      - [0x8BEF0,  asm, code/game/modules/Objects/Effects/text_8BEF0] # VHS Effect related
-      - [0x8C318,  asm, code/game/modules/Objects/Effects/text_8C318] # Wind effect? related
-      - [0x8CAC0,  asm, code/game/modules/Objects/Effects/text_8CAC0] # Fog effect related
-      - [0x8DD10,  asm, text_8DD10]
-      - [0x91B98,  asm, text_91B98]
+      - [0x87B80,  cpp, code/game/modules/Objects/Effects/Snow] # cpp - Guessed name.
+      - [0x89B38,  cpp, code/game/modules/Objects/Effects/TexTransition] # cpp - Guessed name.
+      - [0x8A5C8,  cpp, code/game/modules/Objects/Effects/TextureSwap] # cpp - Guessed name.
+      - [0x8BEF0,  cpp, code/game/modules/Objects/Effects/VHSConfig] # cpp - Guessed name.
+      - [0x8C318,  cpp, code/game/modules/Objects/Effects/Wind] # cpp - Guessed name.
+      - [0x8CAC0,  cpp, code/game/modules/Objects/Effects/FogConfig] # cpp - Wrong name?
+      - [0x8DD10,  cpp, code/game/modules/Objects/Effects/shadows] # cpp
+      - [0x91310,  cpp, code/game/modules/Objects/Fmv/FMVPlayer]
+      # This name and partly the path is made up.
+      # The code is seemly more familiar with the code find in `MpegPlayer_Wii.cpp` from Gormiti, but the filepath may have been
+      # `SH1R/code/game/modules/Objects/Fmv/` just like how it is in Ghost Rider because of being in between other `modules/Objects`
+      # code files, meanwhile in Gormiti the pathfile is `Gormiti/Code/Main/game/FMV/`
+      #
+      # The code is still considerably different in this platform.
+      - [0x91B98,  cpp, code/game/modules/Objects/Fmv/MpegPlayer/ps2/MpegPlayer_PS2] # cpp
       - [0x93EF0,  cpp, code/game/modules/Objects/Generic/basebehaviour] # cpp
       - [0x947D8,  asm, text_947D8]
       - [0x94BD0,  cpp, code/game/modules/Objects/Clumps/ClumpBehaviour] # cpp

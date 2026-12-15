@@ -1,5 +1,26 @@
+#pragma one
 
 namespace Effects {
+    
+    struct TrailAnimInterpolator { // 0x14
+    private:
+    	/* 0x00 */ RtAnimAnimation *m_Anim;
+    	/* 0x04 */ RwReal m_CurrentTime;
+    	/* 0x08 */ RtAnimInterpolator *m_Interpolator;
+    	/* 0x0c */ float m_Data[2];
+    	void UpdateData();
+    	
+    // public:
+    // 	TrailAnimInterpolator& __as();
+    // 	TrailAnimInterpolator();
+    // 	TrailAnimInterpolator();
+    // 	TrailAnimInterpolator(TrailAnimInterpolator*, int, void);
+    // 	void SetTime();
+    // 	void AddTime();
+    // 	void SubTime();
+    // 	RwReal GetIntensityValue();
+    // 	RwReal GetLengthValue();
+    };
     
     enum TrailSpace {
         TrailLocal = 0,
@@ -36,9 +57,9 @@ namespace Effects {
     	/* 0x18 */ RwInt32 STACK_SIZE;
 
     public:
-    	TrailKey* Add();
+    	TrailKey* Add(RwV3d* span, float time, float intensity);
         RwInt32 GetLength();
-	    TrailKey & GetKey(RwInt32 index); // <- inline
+	    TrailKey & GetKey(RwInt32 index);
     };
     
     class Trail { // 0xb8
@@ -70,8 +91,14 @@ namespace Effects {
         // /* 0xa8 */ RwV3d m_WorldMove;
         /* 0xb4 */ bool mLocal;
 	    void Fade();
+	    TrailKey* AddSpan(TrailKey &key);
         
     public:
         void FadeToKill();
     };
+    
+    
+    
+    RpAtomic* FindFirstAtomic(RpAtomic *atomic, void *data);
+    void FindTrailAtomic(RpAtomic *, void *);
 }

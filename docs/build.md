@@ -5,7 +5,7 @@ The project works on Linux, and Windows (using WSL) following the instructions b
 This project aims to reconstruct the code for the PlayStation 2 and Nintendo Wii retail builds (with really late support for non-matching PlayStation Portable work).
 
 > [!IMPORTANT]
-> Currently only the NTSC PlayStation 2 release (`SLUS_218.99`) is the only working platform. Initial support for the other regional PS2 releases is supported, but nothing can be actually done from them as splits and symbols from those releases has been recognized. Initial Wii support is currently in the work.
+> Currently only the NTSC PlayStation 2 release (`SLUS_218.99`) is the only working platform. Initial support for the other regional PS2 releases and the NTSC Wii release are supported, but nothing can be actually done from them as splits and symbols from those releases needs to be recognized.
 
 ## Setting up the repository in your machine
 
@@ -39,7 +39,7 @@ python3 -m pip install -U -r requirements.txt
 python3 configure.py -d (version)
 ```
 
-5. Copy your game's executable into the `disc/` folder
+5. Copy your game's executable into the `disc/` folder. If executable is from PS2 put it in the main `disc/` folder. If the executable is from Wii put it in the correspondent `(GAMEID)/sys` folder based on the game ID of your copy.
 
 6. Build the project
 ```bash
