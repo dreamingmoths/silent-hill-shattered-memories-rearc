@@ -13,5 +13,9 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:32
 
-SH1R/code/game/modules/Objects/Effects/DynamicTrails.cpp:
+SH1R/Code/game/Objects/Audio/AudioLocatorBehaviour2D.cpp:
+	.text       start:0x800338DC end:0x80033DEC
+	.ctors      start:0x803D83A4 end:0x803D83A8
+
+SH1R/Code/game/Objects/Effects/DynamicTrails.cpp:
 	.text       start:0x8007F478 end:0x80081928

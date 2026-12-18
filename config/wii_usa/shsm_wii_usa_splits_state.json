@@ -4,8 +4,12 @@
     "progress_category": "game",
     "objects": [
             {
-                "file": "SH1R/code/game/modules/Objects/Effects/DynamicTrails.cpp",
+                "file": "SH1R/Code/game/Objects/Effects/DynamicTrails.cpp",
                 "state": 1
+            },
+            {
+                "file": "SH1R/Code/game/Objects/Audio/AudioLocatorBehaviour2D.cpp",
+                "state": 0
             }
         ]
     }

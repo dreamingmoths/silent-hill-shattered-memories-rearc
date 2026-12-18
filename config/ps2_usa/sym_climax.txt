@@ -29,6 +29,40 @@ GetTotalBlur__14CMotionBlurCfgf                              = 0x001819E8;
 //                                                           = 0x00181A68;
 
 
+// E:\p4_helene1667\GhostRider\code\game\modules\Objects\Generic\basebehaviour.cpp
+IsFiltered__14CBaseBehaviourPCcPCQ23RWS16CAttributePacket    = 0x00192ef0;
+//                                                           = 0x00192FB0;
+HandleAttributes__14CBaseBehaviourRCQ23RWS16CAttributePacket = 0x00193188;
+//__static_initialization_and_destruction_0                    = 0x00193338; // allow_duplicated:true visibility:lsym
+//                                                           = 0x00193370;
+__14CBaseBehaviourRCQ23RWS16CAttributePacket                 = 0x00193388;
+//                                                           = 0x00193418;
+SetFrame__14CBaseBehaviourP7RwFrame                          = 0x001934B0;
+HandleEvents__14CBaseBehaviourRQ23RWS4CMsg                   = 0x001934F8;
+SetPosition__14CBaseBehaviourRC5RwV3d                        = 0x00193508;
+SetPosition__14CBaseBehaviourPC5RwV3d                        = 0x00193540;
+GetPosition__C14CBaseBehaviourR5RwV3d                        = 0x00193580;
+GetPosition__14CBaseBehaviour                                = 0x001935A8;
+GetPosition__C14CBaseBehaviour                               = 0x001935B8;
+GetRight__14CBaseBehaviour                                   = 0x001935C8;
+GetRight__C14CBaseBehaviourR5RwV3d                           = 0x001935D8;
+GetUp__14CBaseBehaviour                                      = 0x00193600;
+GetUp__C14CBaseBehaviourR5RwV3d                              = 0x00193610;
+GetAt__14CBaseBehaviour                                      = 0x00193638;
+GetAt__C14CBaseBehaviourR5RwV3d                              = 0x00193648;
+GetMatrix__C14CBaseBehaviourR11RwMatrixTag                   = 0x00193670;
+SetMatrix__14CBaseBehaviourPC11RwMatrixTag                   = 0x00193700;
+func_001937B8                                                = 0x001937B8;
+
+
+
+// Z:\Gormiti\Code\Main\game\Objects\Audio\AudioLocatorBehaviour2D.cpp
+HandleAttributes__Q25Audio24CAudioLocatorBehaviour2DFRCQ23RWS16CAttributePacket = 0x0012cb98;
+HandleEvents__Q25Audio24CAudioLocatorBehaviour2DFRQ23RWS4CMsg = 0x0012cca8;
+MakeNew__Q25Audio24CAudioLocatorBehaviour2DRCQ23RWS16CAttributePacket = 0x0012cf00;
+__Q25Audio24CAudioLocatorBehaviour2DRCQ23RWS16CAttributePacket = 0x0012cf48;
+_$_Q25Audio24CAudioLocatorBehaviour2D = 0x0012d008;
+
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\SFXManager.cpp
 FindSFXType__Q27Effects10SFXManagerRQ27Effects8SFX_type                                                                           = 0x00183e98;
 AddSFX__Q27Effects10SFXManagerPCQ23RWS7RWSGUIDPCcPQ27Effects14SFX_attach_tagUc                                                    = 0x00184498;
@@ -70,32 +104,6 @@ SFX_ReplaceTexture__7EffectsP8RpAtomicPv                                        
 ReplaceClumpTextures__Q27Effects10SFXManagerP7RpClumpPFP9RwTexturePv_P9RwTexturePv                                                = 0x00186AD8;
 //                                                                                                                                = 0x00186B40;
 //                                                                                                                                = 0x00186B60;
-
-// E:\p4_helene1667\GhostRider\code\game\modules\Objects\Generic\basebehaviour.cpp
-IsFiltered__14CBaseBehaviourPCcPCQ23RWS16CAttributePacket    = 0x00192ef0;
-//                                                           = 0x00192FB0;
-HandleAttributes__14CBaseBehaviourRCQ23RWS16CAttributePacket = 0x00193188;
-//__static_initialization_and_destruction_0                    = 0x00193338; // allow_duplicated:true visibility:lsym
-//                                                           = 0x00193370;
-__14CBaseBehaviourRCQ23RWS16CAttributePacket                 = 0x00193388;
-//                                                           = 0x00193418;
-SetFrame__14CBaseBehaviourP7RwFrame                          = 0x001934B0;
-HandleEvents__14CBaseBehaviourRQ23RWS4CMsg                   = 0x001934F8;
-SetPosition__14CBaseBehaviourRC5RwV3d                        = 0x00193508;
-SetPosition__14CBaseBehaviourPC5RwV3d                        = 0x00193540;
-GetPosition__C14CBaseBehaviourR5RwV3d                        = 0x00193580;
-GetPosition__14CBaseBehaviour                                = 0x001935A8;
-GetPosition__C14CBaseBehaviour                               = 0x001935B8;
-GetRight__14CBaseBehaviour                                   = 0x001935C8;
-GetRight__C14CBaseBehaviourR5RwV3d                           = 0x001935D8;
-GetUp__14CBaseBehaviour                                      = 0x00193600;
-GetUp__C14CBaseBehaviourR5RwV3d                              = 0x00193610;
-GetAt__14CBaseBehaviour                                      = 0x00193638;
-GetAt__C14CBaseBehaviourR5RwV3d                              = 0x00193648;
-GetMatrix__C14CBaseBehaviourR11RwMatrixTag                   = 0x00193670;
-SetMatrix__14CBaseBehaviourPC11RwMatrixTag                   = 0x00193700;
-func_001937B8                                                = 0x001937B8;
-
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Clumps\ClumpBehaviour.cpp
 func_00193BD0                                                               = 0x00193BD0;
@@ -143,8 +151,11 @@ SetIsVisible__6AtomicR8RpAtomicb							= 0x002c4378;
 //////////////////////////////Defined Files///////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
+// SH1R/Code/game/Controllers/PadEvent.cpp
+Update__Q212InputDevices11RumbleStatef           = 0x00100738;
+SetTargetValue__Q212InputDevices11RumbleStatefff = 0x001007e8;
 
-// SH1R/code/game/modules/Objects/Effects/DynamicTrails.cpp
+// SH1R/Code/game/Objects/Effects/DynamicTrails.cpp
 __Q27Effects5TrailRQ27Effects9TrailInfoP5CZoneb = 0x00179990; // type:func
 Update__Q27Effects5TrailP5RwV3dfP11RwMatrixTag  = 0x00179DC0; // type:func
 ImediateRender__Q27Effects5Trail                = 0x0017B2B0; // type:func
@@ -172,13 +183,13 @@ UpdateFrame__Q23RWS15CSystemCommandsR7RwFrameRCQ23RWS17CAttributeCommand      = 
 UpdateFrame__Q23RWS15CSystemCommandsR7RwFramePC11RwMatrixTag                  = 0x00197df0; // type:func
 func_00197EC0                                                                 = 0x00197EC0;
 
-// SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase.cpp
+// SH1R/Code/game/Objects/Triggers/AreaTriggers/AreaTriggerBase.cpp
 __Q28Triggers15AreaTriggerBaseRCQ23RWS16CAttributePacket	= 0x001c5a78;
 HandleEvents__Q28Triggers15AreaTriggerBaseRQ23RWS4CMsg		= 0x001c5b68;
 Register__17ActivatorMessagesv          					= 0x001c6100;
 
 
-// SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBox.cpp
+// SH1R/Code/game/Objects/Triggers/AreaTriggers/AreaTriggerBox.cpp
 HandleAttributes__Q28Triggers14AreaTriggerBoxRCQ23RWS16CAttributePacket			= 0x001c62c8;
 LineIntersectGeometry__Q28Triggers19AreaTriggerBoxLogicPC6RwLine                = 0x001c63e0;
 MakeNew__Q28Triggers14AreaTriggerBoxRCQ23RWS16CAttributePacket                  = 0x001c65e0;
@@ -187,19 +198,19 @@ _$_Q28Triggers14AreaTriggerBox                                                  
 PointInsideGeometry__Q28Triggers19AreaTriggerBoxLogicPC5RwV3d                   = 0x001c6920;
 
 
-// SH1R/code/game/modules/misc/AINavMeshLoader.cpp
+// SH1R/Code/game/misc/AINavMeshLoader.cpp
 RwAINavMeshDefStreamRead__9AINavMeshP8RwStreamUi				= 0x0022b0e8;
 RwAINavMeshDefDestroy__9AINavMeshPQ29AINavMesh14RwAINavMeshDef	= 0x0022b320;
 
 
-// SH1R/code/game/modules/Ai/AICommon/AIFixedSizeMemoryPool.cpp
+// SH1R/Code/game/Ai/AICommon/AIFixedSizeMemoryPool.cpp
 __22CAIFixedSizeMemoryPool									= 0x0022b390;
 Initialize__22CAIFixedSizeMemoryPoolUiUiPv                  = 0x0022b3b0;
 PoolAlloc__22CAIFixedSizeMemoryPool                         = 0x0022b418;
 PoolFree__22CAIFixedSizeMemoryPoolPv                        = 0x0022b448;
 
 
-// SH1R/code/game/modules/Ai/AICommon/AILine2.cpp
+// SH1R/Code/game/Ai/AICommon/AILine2.cpp
 ComputeNormal__8CAILine2									= 0x0022b460;
 Intersection__C8CAILine2RC8CAILine2P10CAIVector2			= 0x0022b580;
 ClassifyPoint__8CAILine2RC10CAIVector2f                     = 0x0022b700;
@@ -207,7 +218,7 @@ Normal__8CAILine2                                           = 0x0022b768;
 SignedDistance__8CAILine2RC10CAIVector2                     = 0x0022b7a0;
 
 
-// SH1R/code/game/modules/Ai/AICommon/SplineCommon.cpp
+// SH1R/Code/game/Ai/AICommon/SplineCommon.cpp
 SplineFindTerminalPoints__2AIP8RpSplinePC5RwV3dRiT3P5RwV3dRf	= 0x0022b848;
 SplineGetClosestPoint__2AIP8RpSplinePC5RwV3dP5RwV3dT3Rf	        = 0x0022bc80;
 SplineMoveAlong__2AIP8RpSplinefffbPb	                        = 0x0022bf60;
@@ -455,7 +466,7 @@ Open__Q23RWS7StartUpPFv_bPC17RwMemoryFunctionsUiR11RwVideoModeUiPv	= 0x002D09B8;
 SelectVideoMode__Q23RWS7StartUpRiT1iUiUi					= 0x002d0b60;
 
 
-// SH1R/code/game/modules/ResourceLoader/ResourceLoader.cpp
+// SH1R/Code/game/ResourceLoader/ResourceLoader.cpp
 Read__Q214ResourceLoader18CClumpStreamLoaderPCcP8RwStream   = 0x002D3F08;
 
 
@@ -569,7 +580,7 @@ GrJPEGImageRead__FPCc										= 0x002e4c00;
 RegisterImageLoaders__Q23RWS7StartUpv						= 0x002e4c38;
 
 
-// SH1R/code/game/modules/misc/CombatCollisionLoader.cpp
+// SH1R/Code/game/misc/CombatCollisionLoader.cpp
 RwCombatCollisionDefStreamRead__15CombatCollisionP8RwStream									= 0x002e4ca0;
 RwCombatCollisionDefDestroy__15CombatCollisionPQ215CombatCollision20RwCombatCollisionDef	= 0x002e4d38;
 

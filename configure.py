@@ -516,7 +516,7 @@ def wii_build(config_json_path: str, splits_state_path: str, objdiff_mode: bool,
                             case 0: # No work has been done.
                                 if objdiff_mode:
                                     build_objects.append(None)
-                                    build_objdiff_objects.append(wii_objdiff_add_unit(object["file"], unit["object"], section["progress_category"]), True)
+                                    build_objdiff_objects.append(wii_objdiff_add_unit(object["file"], unit["object"], section["progress_category"], True))
                                 build_match_objects.append(unit["object"])
                                 
                             case 1: # Work has been done and implemented, but the file is not completed/ready to link.
@@ -536,6 +536,9 @@ def wii_build(config_json_path: str, splits_state_path: str, objdiff_mode: bool,
     
     if objdiff_mode:
         for unit in build_objects:
+            if unit == None:
+                continue
+            
             wii_build_ninja_entry_add(ninja_nonmatching_file, f"{WII_COMPILER_FLAGS_CPP} {WII_COMPILER_OPT}", str(unit), wii_fix_path(unit, 1), wii_fix_path(unit, 2), wii_fix_path(unit, 3), unit.suffix, release)
             
         objdiff = {
