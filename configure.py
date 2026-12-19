@@ -628,6 +628,11 @@ def download_required_tools(version: str):
     else:
         print("Objdiff (CLI) is already downloaded!")
     
+    if Path(DTK).exists() == False:
+        download_call(DTK, "dtk", "v1.9.1")
+    else:
+        print("DTK is already downloaded!")
+    
     match version:
         case "2U" | "2E" | "2J":
             if not Path("tools/ee-gcc2.95.3-136").exists():
@@ -654,10 +659,6 @@ def download_required_tools(version: str):
             print("PSP is not supported at the moment!")
             return
         case "WU" | "WE" | "WJ":
-            if not Path(DTK).exists():
-                download_call(DTK, "dtk", "v1.9.1")
-            else:
-                print("DTK is already downloaded!")
             
             if not Path("tools/wii_compiler").exists():
                 download_call("tools/wii_compiler", "compilers", "wii")
