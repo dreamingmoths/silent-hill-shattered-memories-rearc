@@ -23,6 +23,7 @@ jobs:
               PLAT: "PS2",
               REG: "NTSC",
               EXE: "SLUS_206.22",
+              LABEL: "ps2_usa",
               ALIAS: "2U",
               ID: "SLUS_20622"
             }
@@ -30,6 +31,7 @@ jobs:
               PLAT: "Wii",
               REG: "NTSC",
               EXE: "main.dol",
+              LABEL: "wii_usa",
               ALIAS: "WU",
               ID: "R5WEA4"
             }
@@ -61,4 +63,4 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
             name: ${{ matrix.version.ID }}_report
-            path: ./build/progress.json
+            path: ./build/${{ matrix.version.LABEL }}/progress.json

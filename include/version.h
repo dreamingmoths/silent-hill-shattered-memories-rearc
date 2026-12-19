@@ -26,9 +26,10 @@
 
 /** @brief Checks if the build target is a specific release.
  *
- * @param release Release identifier (USA, EUR, JAP).
+ * @param release Release to compare against (USA, EUR, JAP).
+ * @param platform Platform identifier (WII, PS2, PSP).
  */
-#define VERSION_IS(release) ((VERSION_##release) != 0)
+#define VERSION_IS(release, platform) (((VERSION_##release) != 0) && ((VERSION_##platform) != 0))
 
 /** @brief Checks if the build target matches a given region.
  *
@@ -73,6 +74,7 @@
 #if defined(VER_USA)
 
 #define VERSION_NTSC 1
+#define VERSION_USA 1
 
 #if defined(PLAT_WII) // SILENT HILL: SHATTERED MEMORIES (R5WEA4) 
 
@@ -93,6 +95,7 @@
 
 #elif defined(VER_EUR)
 
+#define VERSION_PAL 1
 #define VERSION_EUR 1
 
 #if defined(PLAT_WII) // SILENT HILL: SHATTERED MEMORIES (SHLPA4) 
@@ -114,6 +117,7 @@
 
 #elif defined(VER_JAP)
 
+#define VERSION_NTSCJ 1
 #define VERSION_JAP 1
 
 #if defined(PLAT_WII) // SILENT HILL: SHATTERED MEMORIES (R5WJA4)

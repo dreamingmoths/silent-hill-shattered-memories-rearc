@@ -8,6 +8,29 @@
 
 ## Progress
 
+<table align=center>
+    <tbody>
+        <tr>
+            <th colspan=3>Total Progress</th>
+        </tr>
+        <tr>
+            <th>Version</th>
+            <th>Code</th>
+            <th>Data</th>
+        </tr>
+        <tr>
+            <td>Wii (NTSC; R5WEA4)</td>
+            <td align=center><a href="https://https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/R5WEA4"><img src="https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/R5WEA4.svg?mode=shield&label=Code&measure=matched_code_percent"/></a></td>
+            <td align=center><a href="https://https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/R5WEA4"><img src="https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/R5WEA4.svg?mode=shield&measure=matched_data_percent&label=Data"/></a></td>
+        </tr>
+        <tr>
+            <td>PS2 (NTSC; SLUS-20622)</td>
+            <td align=center><a href="https://https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/SLUS_20622"><img src="https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/SLUS_20622.svg?mode=shield&label=Code&measure=matched_code_percent"/></a></td>
+            <td align=center><a href="https://https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/SLUS_20622"><img src="https://decomp.dev/shdecompilations/silent-hill-shattered-memories-rearc/SLUS_20622.svg?mode=shield&measure=matched_data_percent&label=Data"/></a></td>
+        </tr>
+    </tbody>
+</table>
+
 ### *What does the progress percentage mean?*
 
 The percentage tracks how much of the game's compiled code has been matched, meaning the written C++ code compiles to an output identical to the original assembly code.
@@ -21,10 +44,6 @@ There's still a lot of work ahead:
 - **Shiftability**: making the build not rely on hardcoded memory addresses so that code and data can be modified without breaking everything.
 - **Documentation**: understanding and documenting how the game's systems work together to aid in mods and future projects.
 
-### *How or where are you tracking the progress?*
-
-The current state is extremely early, barely any work has been done. While repository is prepared to handle tracking of the PS2 NTSC (`SLUS_218.99`) release, currently there is no website hosting progress.
-
 ## Project Structure
 
 The project is divided among the following directories:
@@ -35,12 +54,12 @@ The project is divided among the following directories:
 * `docs` - Documentation and instructions for contributing.
 * `tools` - Utility scripts and tool for working.
 
-When you build the executable, the following directories will be created:
+When you build the executable, you will find a folder named `build` have been created. Inside it you will find another folder labeled with the platform and regiona release you selected. Onces inside that folder you will find the compiled executable, scripts needed to build the game and the following directories:
 
-* `asm` - Disassembled assembly code and binary data extracted from the executable.
-* `build` - Compiled object files and executables.
-* `target` - Compiled objects files used to track progress.
-* `linkers` - Linker script to build the executable.
+* `asm/assets` - Disassembled assembly code and binary data extracted from the executable.
+* `SH1R` - Compiled source files.
+* `obj` - Compiled objects files used to track progress.
+* `linkers` - Linker script to build the PS2 executable.
 
 ## Notes
 ### Purpose of this project

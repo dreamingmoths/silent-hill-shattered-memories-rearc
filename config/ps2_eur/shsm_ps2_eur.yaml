@@ -10,10 +10,11 @@ options:
   compiler: EEGCC
 
   # Output paths
-  asm_path: asm
-  asset_path: asm
-  src_path: src
-  build_path: build
+  asm_path: build/ps2_eur/asm
+  asset_path: build/ps2_eur/assets
+  src_path: SH1R
+  build_path: build/ps2_eur
+  cache_path: build/ps2_eur/.splache
 
   find_file_boundaries: False
   disasm_unknown: True
@@ -24,10 +25,10 @@ options:
   auto_decompile_empty_functions: False
 
   create_undefined_funcs_auto: True
-  undefined_funcs_auto_path: linkers/undefined_funcs_auto.txt
+  undefined_funcs_auto_path: build/ps2_eur/linkers/undefined_funcs_auto.txt
   create_undefined_syms_auto: True
-  undefined_syms_auto_path: linkers/undefined_syms_auto.txt
-  ld_script_path: linkers/SLES_555.69.ld
+  undefined_syms_auto_path: build/ps2_eur/linkers/undefined_syms_auto.txt
+  ld_script_path: build/ps2_eur/linkers/SLES_555.69.ld
   
   symbol_addrs_path:
   - config/ps2_eur/sym_no_file_defined.txt

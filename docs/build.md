@@ -5,7 +5,7 @@ The project works on Linux, and Windows (using WSL) following the instructions b
 This project aims to reconstruct the code for the PlayStation 2 and Nintendo Wii retail builds (with really late support for non-matching PlayStation Portable work).
 
 > [!IMPORTANT]
-> Currently only the NTSC PlayStation 2 release (`SLUS_218.99`) is the only working platform. Initial support for the other regional PS2 releases and the NTSC Wii release are supported, but nothing can be actually done from them as splits and symbols from those releases needs to be recognized.
+> The current target releases for this reconstruction are the NTSC PlayStation 2 (`SLUS_218.99`) and NTSC Wii (`R5WEA4`) releases mainly focusing on the PS2 NTSC release. Initial support for the other regional PS2 releases, but nothing can be actually done from them as splits and symbols from those releases needs to be recognized.
 
 ## Setting up the repository in your machine
 
@@ -49,8 +49,7 @@ python3 configure.py (version) && ninja
 ## `Configure.py` Commands
 
 > [!NOTE]
-> * Only `--clean-only/-c` don't require indicating the game version to work properly.
-> * `(version)` is case sensitive. You need to write it in capital letters.
+> `(version)` is case sensitive. You need to write it in capital letters.
 
 * `(version)` By default you should indicate what release to build. This is done by putting two letters that will represent the first the platform and the second release for example (2U = PlayStation 2 NTSC).
 * * W = Wii; 2 = PlayStation 2;

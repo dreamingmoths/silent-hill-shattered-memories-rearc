@@ -1,15 +1,15 @@
 [
     {
     "section": "Game",
-    "progress_category": "game",
+    "progress_category": [ "game" ],
     "objects": [
-            {
-                "file": "SH1R/Code/game/Objects/Effects/DynamicTrails.cpp",
-                "state": 1
-            },
             {
                 "file": "SH1R/Code/game/Objects/Audio/AudioLocatorBehaviour2D.cpp",
                 "state": 0
+            },
+            {
+                "file": "SH1R/Code/game/Objects/Effects/DynamicTrails.cpp",
+                "state": 1
             }
         ]
     }

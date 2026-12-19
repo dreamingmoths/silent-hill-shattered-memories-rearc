@@ -23,12 +23,14 @@ jobs:
               PLAT: "PS2",
               REG: "NTSC",
               EXE: "SLUS_206.22",
+              LABEL: "ps2_usa",
               ALIAS: "2U"
             }
           - {
               PLAT: "Wii",
               REG: "NTSC",
               EXE: "main.dol",
+              LABEL: "wii_usa",
               ALIAS: "WU"
             }
 
